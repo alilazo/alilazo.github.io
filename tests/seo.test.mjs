@@ -75,6 +75,19 @@ test('structured data is valid, describes visible content, and contains no unsup
   assert.doesNotMatch(read('index.html'), /id="ai-summary"/);
 });
 
+test('profile dates use ISO 8601 datetimes with a time and timezone', () => {
+  const datetime = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/;
+  for (const {url, html} of pages) {
+    for (const profile of flatten(tags(html)).filter(node => node['@type'] === 'ProfilePage')) {
+      for (const field of ['dateCreated', 'dateModified']) {
+        if (profile[field] === undefined) continue;
+        assert.match(profile[field], datetime, `${url}: ${field} must include a time and timezone`);
+        assert.ok(Number.isFinite(Date.parse(profile[field])), `${url}: ${field} must be a valid datetime`);
+      }
+    }
+  }
+});
+
 test('client concepts, carts, and the error page stay out of search without blocking crawler access', () => {
   for (const file of ['404.html', 'projects/Image-Per-Square-Inch/cart.html', 'projects/Business Revamp/Mexifreeze/index.html', 'projects/Business Revamp/The Main Squeeze/index.html']) {
     assert.match(metas(read(file)).robots, /noindex/);

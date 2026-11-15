@@ -62,6 +62,8 @@ The MexiFreeze and Main Squeeze concepts, calculator cart, and 404 page use `noi
 
 Run `node --test tests/*.test.mjs` to check sitemap/canonical agreement, metadata, social image dimensions, JSON-LD, indexing exclusions, and image references alongside the existing interaction checks.
 
+ProfilePage `dateCreated` and `dateModified` values must include a time and timezone, such as `2026-11-09T10:02:18-06:00`. Use the recorded time of the profile change; sitemap `lastmod` may use a date alone. The SEO tests reject date-only profile timestamps.
+
 To rebuild image alternatives, run `python scripts/optimize-portfolio-images.py` with Pillow installed. Social preview artwork is maintained in `scripts/build-social-cards.cjs`; render it with Playwright CLI's `run-code --filename scripts/build-social-cards.cjs` against the running local server.
 
 After deployment, verify the domain in [Google Search Console](https://search.google.com/search-console), submit `https://amadolazo.com/sitemap.xml`, and inspect the published homepage and tools. Use the [Rich Results Test](https://search.google.com/test/rich-results) for supported structured data and [PageSpeed Insights](https://pagespeed.web.dev/) for production performance and available field data. Update sitemap modification dates only after meaningful page changes.
