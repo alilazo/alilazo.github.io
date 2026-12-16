@@ -12,6 +12,7 @@ LinkedIn: https://www.linkedin.com/in/amado-lazo/
 Book a call: https://cal.com/amado-lazo
 
 Public tools:
+- https://amadolazo.com/tools/stitchify/
 - https://amadolazo.com/qrgenerator/
 - https://amadolazo.com/tools/color/
 - https://amadolazo.com/tools/color-picker/

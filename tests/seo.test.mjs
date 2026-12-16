@@ -15,7 +15,8 @@ const pages = sitemapUrls.map(url => ({url, file: fileFor(url), html: read(fileF
 
 test('sitemap contains unique canonical URLs on the custom domain and crawl rules point to it', () => {
   assert.equal(new Set(sitemapUrls).size, sitemapUrls.length);
-  assert.equal(sitemapUrls.length, 7);
+  assert.equal(sitemapUrls.length, 8);
+  assert.ok(sitemapUrls.includes(host + '/tools/stitchify/'));
   assert.ok(sitemapUrls.includes(host + '/'));
   assert.ok(!sitemapUrls.includes(host + '/index.html'));
   assert.match(read('robots.txt'), /^Sitemap: https:\/\/amadolazo\.com\/sitemap\.xml$/m);
@@ -107,5 +108,21 @@ test('landing-page images reserve space, load below the fold lazily, and keep or
   for (const match of html.matchAll(/<source\b[^>]*>/g)) {
     const source = attrs(match[0]);
     for (const candidate of source.srcset.split(',')) assert.ok(existsSync(new URL(candidate.trim().split(/\s/)[0], root)), candidate);
+  }
+});
+
+test('Stitchify opens from the portfolio with all static bundles and no server API', () => {
+  const dir = 'tools/stitchify/';
+  assert.match(read('index.html'), /href="tools\/stitchify\/"[^>]*>Open Stitchify/);
+  const app = read(dir + 'index.html');
+  const assets = [...app.matchAll(/(?:href|src)="\.\/(assets\/[^"]+)"/g)].map(match => match[1]);
+  assert.ok(assets.some(asset => asset.endsWith('.js')));
+  assert.ok(assets.some(asset => asset.endsWith('.css')));
+  for (const file of assets) {
+    const content = read(dir + file);
+    assert.doesNotMatch(content, /\/api\/patterns/);
+    for (const match of content.matchAll(/(?:\.\/|assets\/)([\w-]+\.(?:woff2|js))\b/g)) {
+      assert.ok(existsSync(new URL(dir + 'assets/' + match[1], root)), match[1]);
+    }
   }
 });

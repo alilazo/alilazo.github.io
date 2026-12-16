@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve Vite output byte-for-byte, including PDF cross-reference padding.
+tools/stitchify/assets/* binary linguist-generated=true

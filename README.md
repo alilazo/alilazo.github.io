@@ -54,9 +54,13 @@ The redesign merges two iconic aesthetic movements:
 
 The landing page remains a static GitHub Pages site. Keep `CNAME` when publishing to the custom domain. When changing the landing page CSS or JavaScript, update the asset version in `index.html` so returning visitors receive the new files.
 
+## Stitchify
+
+The free cross-stitch tool at `tools/stitchify/` is the static build from the Stitchify workspace. Run `npm run build:portfolio --workspace client` there and sync the contents of `client/dist-portfolio/` into this folder, including license notices. The build reads images on the device and uses browser storage for progress. Serve over HTTPS or localhost for Web Crypto. No Node server or user uploads are deployed.
+
 ## Search and sharing
 
-`sitemap.xml` lists the seven canonical public pages on `https://amadolazo.com/`; `robots.txt` points to that sitemap. Each page has a unique title and description, one static main heading, structured data, and raster social previews. The homepage identifies Amado as a software engineer in Austin, Texas. Original photos and screenshots remain available; the landing page uses smaller WebP alternatives where they save bytes, explicit dimensions, and static lazy loading below the fold.
+`sitemap.xml` lists the eight canonical public pages on `https://amadolazo.com/`; `robots.txt` points to that sitemap. Each page has a unique title and description, one static main heading, structured data, and raster social previews. The homepage identifies Amado as a software engineer in Austin, Texas. Original photos and screenshots remain available; the landing page uses smaller WebP alternatives where they save bytes, explicit dimensions, and static lazy loading below the fold.
 
 The MexiFreeze and Main Squeeze concepts, calculator cart, and 404 page use `noindex, follow` and are omitted from the sitemap. Crawlers can still fetch them to read the indexing directive. `ai.txt` is a factual public profile, not a ranking mechanism. Structured data follows the [Google Search Central content guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies): no unsupported review ratings or hidden FAQs.
 
