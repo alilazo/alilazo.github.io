@@ -121,6 +121,11 @@ test('Stitchify opens from the portfolio with all static bundles and no server A
   for (const file of assets) {
     const content = read(dir + file);
     assert.doesNotMatch(content, /\/api\/patterns/);
+    if (file.endsWith('.js')) {
+      assert.match(content, /\.\/scene-[\w-]+\.js/);
+      assert.match(content, /\.\/pattern-pdf-[\w-]+\.js/);
+      assert.match(content, /halfStitches/);
+    }
     for (const match of content.matchAll(/(?:\.\/|assets\/)([\w-]+\.(?:woff2|js))\b/g)) {
       assert.ok(existsSync(new URL(dir + 'assets/' + match[1], root)), match[1]);
     }
